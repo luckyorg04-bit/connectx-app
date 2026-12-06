@@ -37,166 +37,263 @@ class AuthPageState extends State<AuthPage> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    Widget fieldLabel(String value) => Padding(
+      padding: const EdgeInsets.only(left: 4, bottom: 8),
+      child: Text(value, style: TextStyle(
+        color: colors.onSurfaceVariant,
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+      )),
+    );
+
+    InputDecoration inputDecoration(String hint, IconData icon, {Widget? suffix}) {
+      return InputDecoration(
+        hintText: hint,
+        prefixIcon: Icon(icon, size: 20),
+        suffixIcon: suffix,
+        filled: true,
+        fillColor: isDark ? const Color(0xFF1D2A31) : const Color(0xFFF4F7F8),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: colors.outlineVariant.withOpacity(.45)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: colors.primary, width: 1.5),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: Colors.redAccent),
+        ),
+      );
+    }
+
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Container(
-                      width: 76,
-                      height: 76,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: colors.primary,
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      child: const Icon(Icons.forum_rounded, color: Colors.white, size: 42),
-                    ),
-                    const SizedBox(height: 24),
-                    Text('ConnectX',
-                        style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              color: colors.primary,
-                            )),
-                    const SizedBox(height: 8),
-                    Text(
-                      _isLogin ? 'Connect with people who matter.' : 'Create your ConnectX account.',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
-                    ),
-                    const SizedBox(height: 30),
-                    if (!_isLogin) ...[
-                      TextFormField(
-                        controller: _nameController,
-                        textCapitalization: TextCapitalization.words,
-                        textInputAction: TextInputAction.next,
-                        decoration: const InputDecoration(
-                          labelText: 'Your name',
-                          prefixIcon: Icon(Icons.person_outline_rounded),
-                          border: OutlineInputBorder(),
+      backgroundColor: isDark ? const Color(0xFF101B21) : const Color(0xFFF1F6F6),
+      body: Stack(
+        children: [
+          Positioned(
+            top: -110,
+            left: -70,
+            right: -70,
+            child: Container(
+              height: 330,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF087F83), Color(0xFF12A6A0)],
+                ),
+                borderRadius: BorderRadius.vertical(bottom: Radius.circular(54)),
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 34, 20, 28),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 460),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SizedBox(height: 8),
+                      Center(
+                        child: Container(
+                          width: 76,
+                          height: 76,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(.16),
+                            borderRadius: BorderRadius.circular(25),
+                            border: Border.all(color: Colors.white.withOpacity(.28)),
+                          ),
+                          child: const Icon(Icons.forum_rounded, color: Colors.white, size: 39),
                         ),
-                        validator: (value) => value == null || value.trim().isEmpty
-                            ? 'Please enter your name'
-                            : null,
                       ),
                       const SizedBox(height: 14),
-                      TextFormField(
-                        controller: _usernameController,
-                        textInputAction: TextInputAction.next,
-                        autocorrect: false,
-                        decoration: const InputDecoration(
-                          labelText: 'Username',
-                          prefixIcon: Icon(Icons.alternate_email_rounded),
-                          border: OutlineInputBorder(),
-                        ),
-                        validator: validateUsername,
+                      const Text(
+                        'ConnectX',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: .2),
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Messages. Moments. Connections.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white.withOpacity(.88), fontSize: 14, fontWeight: FontWeight.w500),
+                      ),
+                      const SizedBox(height: 30),
+                      Card(
+                        elevation: isDark ? 0 : 8,
+                        shadowColor: const Color(0xFF0B5557).withOpacity(.12),
+                        color: isDark ? const Color(0xFF17252C) : Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(28),
+                          side: BorderSide(color: colors.outlineVariant.withOpacity(.22)),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
+                          child: Form(
+                            key: _formKey,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Text(
+                                  _isLogin ? 'Welcome back' : 'Create your account',
+                                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+                                ),
+                                const SizedBox(height: 7),
+                                Text(
+                                  _isLogin
+                                      ? 'Sign in to continue your conversations.'
+                                      : 'Join ConnectX and stay close to your people.',
+                                  style: TextStyle(color: colors.onSurfaceVariant, height: 1.4),
+                                ),
+                                const SizedBox(height: 24),
+                                if (!_isLogin) ...[
+                                  fieldLabel('FULL NAME'),
+                                  TextFormField(
+                                    controller: _nameController,
+                                    textCapitalization: TextCapitalization.words,
+                                    textInputAction: TextInputAction.next,
+                                    decoration: inputDecoration('Enter your name', Icons.person_outline_rounded),
+                                    validator: (value) => value == null || value.trim().isEmpty ? 'Please enter your name' : null,
+                                  ),
+                                  const SizedBox(height: 16),
+                                  fieldLabel('USERNAME'),
+                                  TextFormField(
+                                    controller: _usernameController,
+                                    textInputAction: TextInputAction.next,
+                                    autocorrect: false,
+                                    decoration: inputDecoration('Choose a username', Icons.alternate_email_rounded),
+                                    validator: validateUsername,
+                                  ),
+                                  const SizedBox(height: 16),
+                                ],
+                                fieldLabel('EMAIL ADDRESS'),
+                                TextFormField(
+                                  controller: _emailController,
+                                  keyboardType: TextInputType.emailAddress,
+                                  textInputAction: TextInputAction.next,
+                                  autocorrect: false,
+                                  decoration: inputDecoration('name@example.com', Icons.mail_outline_rounded),
+                                  validator: validateEmail,
+                                ),
+                                const SizedBox(height: 16),
+                                fieldLabel('PASSWORD'),
+                                TextFormField(
+                                  controller: _passwordController,
+                                  obscureText: _obscurePassword,
+                                  textInputAction: TextInputAction.done,
+                                  decoration: inputDecoration(
+                                    'Enter your password',
+                                    Icons.lock_outline_rounded,
+                                    suffix: IconButton(
+                                      tooltip: _obscurePassword ? 'Show password' : 'Hide password',
+                                      icon: Icon(_obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                                      onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                                    ),
+                                  ),
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) return 'Please enter your password';
+                                    if (!_isLogin && value.length < 6) return 'Password must be at least 6 characters';
+                                    return null;
+                                  },
+                                  onFieldSubmitted: (_) => _submitEmailPassword(),
+                                ),
+                                if (_isLogin)
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: TextButton(
+                                      onPressed: _isLoading || _isGoogleLoading ? null : _resetPassword,
+                                      child: const Text('Forgot password?'),
+                                    ),
+                                  )
+                                else
+                                  const SizedBox(height: 18),
+                                const SizedBox(height: 6),
+                                SizedBox(
+                                  height: 54,
+                                  child: FilledButton(
+                                    onPressed: _isLoading || _isGoogleLoading ? null : _submitEmailPassword,
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: const Color(0xFF087F83),
+                                      foregroundColor: Colors.white,
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                    ),
+                                    child: _isLoading
+                                        ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                                        : Text(_isLogin ? 'Sign in' : 'Create account', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                                  ),
+                                ),
+                                const SizedBox(height: 20),
+                                Row(children: [
+                                  Expanded(child: Divider(color: colors.outlineVariant)),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 13),
+                                    child: Text('OR CONTINUE WITH', style: TextStyle(color: colors.onSurfaceVariant, fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: .8)),
+                                  ),
+                                  Expanded(child: Divider(color: colors.outlineVariant)),
+                                ]),
+                                const SizedBox(height: 16),
+                                SizedBox(
+                                  height: 52,
+                                  child: OutlinedButton.icon(
+                                    onPressed: _isLoading || _isGoogleLoading ? null : _continueWithGoogle,
+                                    icon: _isGoogleLoading
+                                        ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                                        : const Text('G', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: Color(0xFF4285F4))),
+                                    label: const Text('Continue with Google', style: TextStyle(fontWeight: FontWeight.w600)),
+                                    style: OutlinedButton.styleFrom(
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                      side: BorderSide(color: colors.outlineVariant),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 18),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Flexible(child: Text(
+                                      _isLogin ? "New to ConnectX? " : 'Already have an account? ',
+                                      style: TextStyle(color: colors.onSurfaceVariant),
+                                    )),
+                                    TextButton(
+                                      onPressed: _isLoading || _isGoogleLoading
+                                          ? null
+                                          : () => setState(() {
+                                                _isLogin = !_isLogin;
+                                                _formKey.currentState?.reset();
+                                              }),
+                                      child: Text(_isLogin ? 'Sign up' : 'Sign in', style: const TextStyle(fontWeight: FontWeight.w800)),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      Text(
+                        'Your conversations, all in one place.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: isDark ? Colors.white60 : const Color(0xFF63777B), fontSize: 12),
+                      ),
                     ],
-                    TextFormField(
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      autocorrect: false,
-                      decoration: const InputDecoration(
-                        labelText: 'Email address',
-                        prefixIcon: Icon(Icons.email_outlined),
-                        border: OutlineInputBorder(),
-                      ),
-                      validator: validateEmail,
-                    ),
-                    const SizedBox(height: 14),
-                    TextFormField(
-                      controller: _passwordController,
-                      obscureText: _obscurePassword,
-                      textInputAction: TextInputAction.done,
-                      decoration: InputDecoration(
-                        labelText: 'Password',
-                        prefixIcon: const Icon(Icons.lock_outline_rounded),
-                        border: const OutlineInputBorder(),
-                        suffixIcon: IconButton(
-                          tooltip: _obscurePassword ? 'Show password' : 'Hide password',
-                          icon: Icon(_obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined),
-                          onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
-                        ),
-                      ),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) return 'Please enter your password';
-                        if (!_isLogin && value.length < 6) return 'Password must be at least 6 characters';
-                        return null;
-                      },
-                      onFieldSubmitted: (_) => _submitEmailPassword(),
-                    ),
-                    if (_isLogin)
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: TextButton(
-                          onPressed: _isLoading || _isGoogleLoading ? null : _resetPassword,
-                          child: const Text('Forgot password?'),
-                        ),
-                      )
-                    else
-                      const SizedBox(height: 18),
-                    const SizedBox(height: 8),
-                    FilledButton(
-                      onPressed: _isLoading || _isGoogleLoading ? null : _submitEmailPassword,
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(52),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                      ),
-                      child: _isLoading
-                          ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                          : Text(_isLogin ? 'Login' : 'Create account'),
-                    ),
-                    const SizedBox(height: 18),
-                    Row(children: [
-                      Expanded(child: Divider(color: colors.outlineVariant)),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 14),
-                        child: Text('OR', style: TextStyle(color: colors.onSurfaceVariant)),
-                      ),
-                      Expanded(child: Divider(color: colors.outlineVariant)),
-                    ]),
-                    const SizedBox(height: 18),
-                    OutlinedButton.icon(
-                      onPressed: _isLoading || _isGoogleLoading ? null : _continueWithGoogle,
-                      icon: _isGoogleLoading
-                          ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                          : const Text('G', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Color(0xFF4285F4))),
-                      label: const Text('Continue with Google'),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(52),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                      ),
-                    ),
-                    const SizedBox(height: 22),
-                    TextButton(
-                      onPressed: _isLoading || _isGoogleLoading
-                          ? null
-                          : () => setState(() {
-                                _isLogin = !_isLogin;
-                                _formKey.currentState?.reset();
-                              }),
-                      child: Text(_isLogin ? "Don't have an account? Sign up" : 'Already have an account? Login'),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      'By continuing, you agree to use ConnectX responsibly.',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
