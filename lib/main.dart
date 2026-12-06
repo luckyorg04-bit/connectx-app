@@ -161,9 +161,5 @@ ThemeData _buildTheme(Brightness brightness) {
       contentTextStyle: const TextStyle(color: Colors.white),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
     ),
-    dialogTheme: DialogTheme(
-      backgroundColor: isDark ? const Color(0xFF17252C) : Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-    ),
   );
 }
