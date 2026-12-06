@@ -92,41 +92,78 @@ class MyApp extends StatelessWidget {
 }
 
 ThemeData _buildTheme(Brightness brightness) {
-  const primary = Color(0xFF0AA5A8);
+  const primary = Color(0xFF087F83);
+  const accent = Color(0xFF18A79F);
   final isDark = brightness == Brightness.dark;
   final scheme = ColorScheme.fromSeed(
     seedColor: primary,
     brightness: brightness,
     primary: primary,
-    surface: isDark ? const Color(0xFF202C33) : Colors.white,
-    background: isDark ? const Color(0xFF111B21) : Colors.white,
+    secondary: accent,
+    surface: isDark ? const Color(0xFF17252C) : Colors.white,
+    background: isDark ? const Color(0xFF101B21) : const Color(0xFFF7F9FA),
   );
+
+  final fieldFill = isDark ? const Color(0xFF202C33) : const Color(0xFFF1F4F5);
   return ThemeData(
     useMaterial3: true,
     brightness: brightness,
     colorScheme: scheme,
-    scaffoldBackgroundColor: isDark ? const Color(0xFF111B21) : const Color(0xFFFFFFFF),
+    scaffoldBackgroundColor: isDark ? const Color(0xFF101B21) : const Color(0xFFF7F9FA),
     appBarTheme: AppBarTheme(
-      backgroundColor: isDark ? const Color(0xFF1F2C34) : const Color(0xFF087F83),
+      backgroundColor: isDark ? const Color(0xFF17252C) : primary,
       foregroundColor: Colors.white,
       elevation: 0,
+      scrolledUnderElevation: 0,
       centerTitle: false,
+      titleTextStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white),
+      iconTheme: const IconThemeData(color: Colors.white),
     ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
       backgroundColor: primary,
       foregroundColor: Colors.white,
-      elevation: 6,
+      elevation: 4,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(18))),
     ),
-    dividerColor: isDark ? const Color(0xFF222D34) : const Color(0xFFE9EDEF),
+    dividerColor: isDark ? const Color(0xFF26343B) : const Color(0xFFE7ECEE),
+    cardColor: isDark ? const Color(0xFF17252C) : Colors.white,
+    chipTheme: ChipThemeData(
+      backgroundColor: fieldFill,
+      selectedColor: isDark ? const Color(0xFF174E50) : const Color(0xFFD9F2EF),
+      disabledColor: fieldFill,
+      labelStyle: TextStyle(color: isDark ? Colors.white70 : const Color(0xFF52646A), fontWeight: FontWeight.w600),
+      secondaryLabelStyle: const TextStyle(color: primary, fontWeight: FontWeight.w700),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      side: BorderSide(color: isDark ? const Color(0xFF31434B) : const Color(0xFFE3E9EB)),
+    ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: isDark ? const Color(0xFF202C33) : const Color(0xFFF0F2F5),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: primary, width: 1.4),
+      fillColor: fieldFill,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: isDark ? const Color(0xFF2C3B42) : const Color(0xFFE5EAEC)),
       ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(color: accent, width: 1.5),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(color: Colors.redAccent),
+      ),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: isDark ? const Color(0xFF26363D) : const Color(0xFF20343A),
+      contentTextStyle: const TextStyle(color: Colors.white),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+    ),
+    dialogTheme: DialogTheme(
+      backgroundColor: isDark ? const Color(0xFF17252C) : Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
     ),
   );
 }
